@@ -33,7 +33,7 @@ gh (Engelstraenen), sjinn in Chrome eingeloggt.
 - GitHub: github.com/Engelstraenen/firstwerk (öffentlich) · Pages: https://engelstraenen.github.io/firstwerk/ (Branch gh-pages per `git subtree split --prefix site -b gh-pages` + `git push -f origin gh-pages`)
 
 ## 8. Offene Fragen
-- Welche Vorschau-Variante (Sturmnacht / Von oben) wird ausgebaut?
+- Runde 3 (24.11.): Konzept OA-1 Höhenmeter / OA-2 Dachwetter / OA-3 Straßenzug? Name (Vorschlag OBENAUF)? Eugen: Von oben viel besser als Sturmnacht, aber Aufbau zu schematisch, keine -WERK-Namen.
 - Videos FWV-1…5 (konzepte/video-prompts.md) auf Dreamina, Konto seit 24.11. 06:35 dauerhaft belegt.
 
 ## 9. Entschieden
