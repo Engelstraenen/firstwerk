@@ -21,7 +21,8 @@ def film(n, poster, alt=''):
     m = f'assets/video/{n}-m.mp4?v={VER}' if os.path.exists(os.path.join(VID, n + '-m.mp4')) else f'assets/video/{n}.mp4?v={VER}'
     ws = breiten(poster); pw = 1920 if 1920 in ws else (ws[-1] if ws else 0); pst = f' poster="assets/img/{poster}-{pw}.webp"' if ws else ''
     lp = ' loop' if n in ('a1',) else ''
-    return (f'<video muted{lp} playsinline autoplay preload="auto"{pst} aria-label="{html.escape(alt)}">'
+    ap = ' autoplay preload="auto"' if n == 'a1' else ' preload="metadata"'
+    return (f'<video muted{lp} playsinline{ap}{pst} aria-label="{html.escape(alt)}">'
             f'<source src="{m}" media="(max-width: 800px)"><source src="assets/video/{n}.mp4?v={VER}"></video>')
 
 LEIST = [  # (datei, name, kurz, kapitel)
