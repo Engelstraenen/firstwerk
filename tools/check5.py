@@ -27,7 +27,7 @@ with sync_playwright() as p:
         pg = ctx.new_page(); fehler = []
         pg.on('console', lambda m: m.type == 'error' and fehler.append(m.text))
         pg.on('pageerror', lambda e: fehler.append(str(e)))
-        pg.goto(URL, wait_until='networkidle'); pg.wait_for_timeout(2200)
+        pg.goto(URL, wait_until='load', timeout=90000); pg.wait_for_timeout(2200)
         tag = f'{w}x{h}'; probs = []
         L = pg.evaluate('DL.L'); top0 = pg.evaluate('DL.top0')
         stellen = [(0, 0)] + [(k, q) for k in range(8) for q in (.15, .45, .72, .9)]
@@ -52,7 +52,7 @@ with sync_playwright() as p:
         if r['raus'] or r['klein']: probs.append(('menue', 0, r))
         if seiten:
             for s in ['sturmschaden', 'dach-check', 'steildach', 'daemmung', 'dachfenster', 'solar', 'flachdach', 'klempner', 'karriere', 'kontakt', 'impressum', 'datenschutz']:
-                pg.goto(URL + s + '.html', wait_until='networkidle'); pg.wait_for_timeout(600)
+                pg.goto(URL + s + '.html', wait_until='load', timeout=90000); pg.wait_for_timeout(600)
                 hoehe = pg.evaluate('document.body.scrollHeight'); y = 0; i = 0
                 while y < hoehe and i < 14:
                     pg.evaluate(f'scrollTo(0,{y})'); pg.wait_for_timeout(500); r = pg.evaluate(PROBE)

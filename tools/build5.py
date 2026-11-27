@@ -131,7 +131,8 @@ def szene(s):
     lang = ' lang' if s.get('lang') else ''
     oi = film(s['oben'][0], s['oben'][0], s['oben'][1]) if os.path.exists(os.path.join(VID, s['oben'][0] + '.mp4')) else img(s['oben'][0], s['oben'][1], eager=s['k'] == 1)
     ui = img(s['unten'][0], s['unten'][1], eager=s['k'] == 1)
-    return f'''<div class="szene" data-k="{s['k']-1}" id="k{s['k']}" data-l="{s['l']}" data-lm="{s['lm']}" style="z-index:{s['k']};--po:{s.get('po','50% 50%')};--pu:{s.get('pu','50% 50%')};{s.get('css','')}">
+    kurz = ' kurz' if (s.get('lang') or s['k'] == 7) else ''
+    return f'''<div class="szene{kurz}" data-k="{s['k']-1}" id="k{s['k']}" data-l="{s['l']}" data-lm="{s['lm']}" style="z-index:{s['k']};--po:{s.get('po','50% 50%')};--pu:{s.get('pu','50% 50%')};{s.get('css','')}">
 <div class="unten">{ui}</div><div class="oben">{oi}</div>
 <svg class="linie" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="90" x2="100" y2="30"/></svg>
 <div class="txt to" data-ab="{ab_o}" data-bis=".8">{s['to']}</div><div class="txt tu{lang}" data-ab="{ab_u}" data-bis=".8">{s['tu']}</div>{s.get('extra','')}</div>'''

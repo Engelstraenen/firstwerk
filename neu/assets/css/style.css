@@ -277,3 +277,16 @@ body.sturm .sturmband{display:flex}
 .recht p{color:#3c4d50;margin-bottom:10px}
 body.hell{background:var(--paper);color:var(--paper-ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Handy-Feinschliff 27.11. */
+@media(max-width:760px),(max-height:500px) and (orientation:landscape){
+  .griff-tipp{display:none}
+  .szene.kurz .txt.to p{display:none}
+  .griff{z-index:4}
+  .beaufort .marke::after{left:0;transform:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .kinetik{left:auto;right:var(--pad);top:calc(var(--kopf) + 4px);bottom:auto;align-items:flex-end}
+  .kinetik span{font-size:30px}
+  .szene[data-k="6"] .txt.tu{display:none}
+}
