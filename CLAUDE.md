@@ -30,6 +30,8 @@ gh (Engelstraenen), sjinn in Chrome eingeloggt.
 - sjinn-Warteschlange: tools/sjinn_fw.js in den sjinn-Tab einspielen, `FWQ.go()`. Einspielen ohne Abtippen: im Tab ein `<input type=file id=fwjs aria-label="FW script loader">` anlegen, Datei per Chrome-`file_upload` hineinladen, dann `(0,eval)(await fwjs.files[0].text())` (getestet 24.11.2026). Edits mit Referenz: Bild per `file_upload` in den Asset-Dialog laden (neuestes steht vorn, per Dateigröße prüfen), dann `FWQ.addRef('<ID>', '<url>')`.
 
 ## 7b. Live
+- WETTERSEITE (seit 27.11.2026): Repo https://github.com/Engelstraenen/wetterseite-site · Pages https://engelstraenen.github.io/wetterseite-site/ · Abnahme https://claude.ai/artifact/PWLyB13V7ADYvEFkGmeK5W · Veröffentlichen: tools/publish5.sh (commit-tree, nie subtree split) · Bauen: tools/build5.py, Bilder tools/assets5.py, Prüfen tools/check5.py, Abnahme tools/abnahme5.py, Filme tools/upscale4k.sh + tools/vid4k.sh
+- Alt (FIRSTWERK, Runde 1/2):
 - GitHub: github.com/Engelstraenen/firstwerk (öffentlich) · Pages: https://engelstraenen.github.io/firstwerk/ (Branch gh-pages per `git subtree split --prefix site -b gh-pages` + `git push -f origin gh-pages`)
 
 ## 8. Offene Fragen

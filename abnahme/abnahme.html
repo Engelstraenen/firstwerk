@@ -1,0 +1,82 @@
+<title>WETTERSEITE Abnahme</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: eine Spalte, je Storyboard-Panel ein Band: Storyboard | Laptop | Handy, darunter eine Zeile Abweichung */
+:root{
+  --bg:#f3f1ec; --panel:#ffffff; --line:#dcd8cf; --fg:#121424; --mut:#5d5f70; --acc:#a6700a; --ok:#2f6b3a; --warn:#a2611a;
+  --f-d:"IBM Plex Sans",system-ui,sans-serif; --f-b:"Inter Tight",system-ui,sans-serif; --f-m:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121424;--panel:#1a1d33;--line:#2d3150;--fg:#f3efe6;--mut:#a9a8b8;--acc:#ffc83d;--ok:#9bc98f;--warn:#f0b36a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121424;--panel:#1a1d33;--line:#2d3150;--fg:#f3efe6;--mut:#a9a8b8;--acc:#ffc83d;--ok:#9bc98f;--warn:#f0b36a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-b);margin:0}
+.wrap{max-width:1500px;margin:0 auto;padding-block:32px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+h1,h2,h3{font-family:var(--f-d);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,60px);line-height:1}
+h2{font-size:clamp(26px,3vw,38px);line-height:1.05}
+h3{font-size:20px}
+.top{display:grid;gap:16px}
+.status{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:var(--panel);padding:7px 12px;font:500 13px/1.3 var(--f-m);border-radius:999px}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.links a{color:var(--acc);font-weight:600}
+.page{display:grid;gap:26px;padding-top:30px;border-top:2px solid var(--fg)}
+.ch{display:grid;gap:12px;padding-top:22px;border-top:1px solid var(--line)}
+.ch-h{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.ch-h .n{font:600 13px/1 var(--f-m);color:var(--acc);letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:1fr 1fr .32fr;gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+figure{margin:0;display:grid;gap:6px;min-width:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);cursor:zoom-in;background:#000;border-radius:4px}
+figcaption{font:500 12px/1.3 var(--f-m);color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.note{font-size:15px;background:var(--panel);border-left:3px solid var(--ok);padding:10px 14px;max-width:90ch}
+.note.warn{border-left-color:var(--warn)}
+pre{background:var(--panel);border:1px solid var(--line);padding:14px;overflow-x:auto;font:13px/1.5 var(--f-m);margin:0}
+button{font:600 14px var(--f-b);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(10,4,5,.92);display:grid;place-items:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<div class="wrap">
+  <header class="top">
+    <p class="pill" style="justify-self:start">Dachdecker WETTERSEITE · Demo-Seite „Die Dachlinie“ · Stand <span id="stand"></span></p>
+    <h1>Abnahme: Storyboard neben fertiger Seite</h1>
+    <div class="links"><a href="https://engelstraenen.github.io/wetterseite-site/" target="_blank" rel="noopener">Seite öffnen</a><a href="https://engelstraenen.github.io/wetterseite-site/sturmschaden.html" target="_blank" rel="noopener">Sturmschaden</a><a href="https://engelstraenen.github.io/wetterseite-site/steildach.html" target="_blank" rel="noopener">Steildach</a><a href="https://engelstraenen.github.io/wetterseite-site/karriere.html" target="_blank" rel="noopener">Karriere</a><a href="https://github.com/Engelstraenen/wetterseite-site" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="status" id="status"></div>
+  </header>
+  <main id="pages"></main>
+  <section class="ch">
+    <h2>Einbetten (projektex.de)</h2>
+    <pre id="embed">&lt;iframe src="https://engelstraenen.github.io/wetterseite-site/" style="width:100%;height:100vh;border:0" loading="lazy" title="WETTERSEITE – Dachdecker in Dortmund"&gt;&lt;/iframe&gt;</pre>
+    <div><button id="copy" type="button">Code kopieren</button></div>
+  </section>
+</div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""></div>
+<script>
+const STAND = '27.11.2026';
+const STATUS = [['ok','Storyboard 2 „Die Dachlinie“ 1:1'],['ok','16 Kapitel-Fotos + 11 Unterseiten-Fotos, 0 Credits'],['ok','Filme: 3 von 3, aus 720P auf 4K hochgerechnet'],['ok','12 Unterseiten'],['ok','Handy geprüft: 4 Größen + Laptop'],['ok','0 Konsolenfehler']];
+const PAGES = [
+ {key:'', title:'Startseite „Die Dachlinie“', sb:'Storyboard 2', p:[
+  ['Über Ihnen das Wetter. Unter Ihnen Ihr Zuhause.','ok','Sturm-Film (4K, Schleife) oben, Kinderzimmer unten. Beim Laden senkt sich die Dachlinie und öffnet das Zuhause darunter. Linie lässt sich ziehen. Live-Wetter Dortmund oben rechts.'],
+  ['Sturmschaden: Plane in der Nacht','ok','Film: Plane drauf, Latte drauf, festgeschraubt (Vorher → Arbeit → Ergebnis). Unten die trockene Familie. Live-Beaufort-Skala mit aktuellen Böen in Dortmund, ab 62 km/h schaltet die Seite in den Sturmmodus. Kapitelwechsel: neue Reihe deckt das nächste Bild ein.'],
+  ['Dach-Check per Drohne','ok','Drohne über beschädigtem Dach, unten Drohnenbilder auf dem Tablet. Dach-Alter-Rechner (Schieber) mit Lebensdauer-Richtwerten je Material.'],
+  ['Schiefer + Dämmung','ok','Film: Schiefer zurichten und nageln. Unten Dämmung zwischen den Sparren, Daten Umweltbundesamt/co2online (20–30 % Wärmeverlust über das Dach).'],
+  ['Dachfenster im Schnee','warn','Wie Panel 5, aber mit zwei Dachdeckern auf dem Dach (im Storyboard ohne Personen). Unten das helle Arbeitszimmer.'],
+  ['Solar','ok','Montage der Module, unten Küche mit Ertragskurve. Ertrag 980 kWh/kWp (Fraunhofer ISE), Süd vs. Ost-West als Balken.'],
+  ['Karriere','ok','Crew-Pause auf dem Gerüst (Dortmunder U im Hintergrund), unten Azubi biegt Kupferrinne. „Ausbildung / Feste Crew / Führerschein“ fahren einzeln rein, Bewerbung in 60 Sekunden.'],
+  ['Stimmen','ok','Fertiges Dach am Abend, unten Familienessen. Bewertungen als Beispiel markiert (ohne Namen, ohne Sterne), auf dem Handy nacheinander.'],
+  ['Handy','ok','Dieselbe Dachlinie hochkant, Kontakt mit Formular (Demo, sendet nichts).']]},
+];document.getElementById('stand').textContent = STAND;
+document.getElementById('status').innerHTML = STATUS.map(([c,t])=>`<span class="pill ${c}">${t}</span>`).join('');
+document.getElementById('pages').innerHTML = PAGES.map(pg=>`<section class="page"><h2>${pg.title}</h2><p class="pill" style="justify-self:start">verglichen mit ${pg.sb}</p>`+pg.p.map(([t,c,n],i)=>`<article class="ch"><div class="ch-h"><span class="n">PANEL ${i+1}</span><h3>${t}</h3></div><div class="grid">
+<figure><img loading="lazy" src="${i+1}-storyboard.jpg" alt="Storyboard Panel ${i+1}: ${t}"><figcaption>Storyboard</figcaption></figure>
+<figure><img loading="lazy" src="${i+1}-desktop.jpg" alt="Seite am Laptop: ${t}"><figcaption>Laptop 1600 px</figcaption></figure>
+<figure><img loading="lazy" src="${i+1}-handy.jpg" alt="Seite am Handy: ${t}"><figcaption>Handy 390 px</figcaption></figure></div>
+<p class="note ${c==='warn'?'warn':''}">${n}</p></article>`).join('')+`</section>`).join('');
+const lb = document.getElementById('lb'), li = document.getElementById('lbimg');
+document.addEventListener('click', e => { const im = e.target.closest('figure img'); if (im) { li.src = im.src; li.alt = im.alt; lb.hidden = false; } else if (!lb.hidden) lb.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+document.getElementById('copy').addEventListener('click', async e => { const t = document.getElementById('embed').textContent; try { await navigator.clipboard.writeText(t); e.target.textContent = 'Kopiert'; } catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('embed')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); e.target.textContent = 'Markiert – jetzt kopieren'; } });
+</script>
