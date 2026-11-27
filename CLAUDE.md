@@ -1,4 +1,4 @@
-# PROJEKT-MASTERFILE – FIRSTWERK
+# PROJEKT-MASTERFILE – FIRSTWERK (Seite heißt jetzt WETTERSEITE Bedachungen)
 Gilt zusätzlich zur globalen Masterfile (~/.claude/CLAUDE.md).
 
 ## 1. Ziel und Endprodukt
@@ -37,6 +37,7 @@ gh (Engelstraenen), sjinn in Chrome eingeloggt.
 - Videos FWV-1…5 (konzepte/video-prompts.md) auf Dreamina, Konto seit 24.11. 06:35 dauerhaft belegt.
 
 ## 9. Entschieden
+- 27.11.2026: Neubau V4: Eugen wählte Storyboard 2 „Die Dachlinie“ (Petrol #0f2b2f + Koralle #ff7a5c). Name WETTERSEITE Bedachungen (Eugen: nie wieder „-WERK“, FIRSTWERK klingt schlecht). Neue Seite in neu/ (tools/build5.py), Repo/Pages: wetterseite-site. Vorschau Port 4396.
 - 23.11.2026: Name FIRSTWERK, Stadt Dortmund (Annahme).
 - 23.11.2026: Storyboard 1 zu normal, 4 Helmkamera abgelehnt. Eugen will Vorschau-Seiten zu 2 Sturmnacht und 3 Von oben. Bilder gratis (975 Credits abgelehnt).
 
