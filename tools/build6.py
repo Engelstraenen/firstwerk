@@ -13,12 +13,16 @@ def bild(n, alt, eager=False, cls=''):
     return ''
 
 def medium(n, alt, eager=False):
-    v = os.path.join(b.VID, n + '.mp4')
-    if os.path.exists(v):
-        m = f'assets/video/{n}-m.mp4?v={b.VER}' if os.path.exists(os.path.join(b.VID, n + '-m.mp4')) else f'assets/video/{n}.mp4?v={b.VER}'
-        ws = b.breiten(n); pst = f' poster="assets/img/{n}-{1920 if 1920 in ws else ws[-1]}.webp"' if ws else ''
-        return (f'<video class="film" muted playsinline preload="{"auto" if eager else "metadata"}"{pst} aria-label="{html.escape(alt)}">'
-                f'<source src="{m}" media="(max-width: 800px)"><source src="assets/video/{n}.mp4?v={b.VER}"></video>')
+    """Scroll-Film (web_video.py --typ scroll): <n>-d.mp4 Desktop/quer, <n>-m.mp4 9:16 hochkant (Masterfile V2.99).
+    Nur der erste Film lädt sofort, die anderen setzt hm.js kurz vor ihrer Station (data-lazy)."""
+    d = os.path.join(b.VID, n + '-d.mp4')
+    if os.path.exists(d):
+        hm = os.path.exists(os.path.join(b.VID, n + '-m.mp4'))
+        pd = f'assets/video/{n}-poster-d.webp'; pm = f'assets/video/{n}-poster-m.webp'
+        src = lambda a: ('src' if eager else 'data-src') + f'="assets/video/{n}-{a}.mp4?v={b.VER}"'
+        quellen = (f'<source media="(max-aspect-ratio: 2/3)" {src("m")} type="video/mp4">' if hm else '') + f'<source {src("d")} type="video/mp4">'
+        return (f'<video class="film" muted playsinline preload="{"auto" if eager else "none"}"{"" if eager else " data-lazy"} poster="{pd}" '
+                f'data-poster-m="{pm if hm else pd}" aria-label="{html.escape(alt)}">{quellen}</video>')
     return bild(n, alt, eager)
 
 # Ersatz, solange die Storyboard-Fotos (HM-H*) noch rendern. Wird automatisch abgelöst, sobald h<n> existiert.
@@ -47,7 +51,7 @@ ST = [
 <h2>Seil, Gurt, Helm. <em>Immer.</em></h2><p>Auf unseren Dächern ist Absturzsicherung so normal wie der Hammer. Wer bei uns oben arbeitet, kommt abends heil wieder runter.</p>
 <a class="mehr" href="dachfenster.html">Dachfenster, Gauben, Anschlüsse</a>'''),
  (2, 'Handwerk', 'h6', 'Behandschuhte Hände richten Schiefer mit dem Schieferhammer zu', (52, 50), '''<span class="kicker">2 m · Handwerk im Detail</span>
-<h2>Stein für Stein. <em>Von Hand.</em></h2><p>Jeder Schiefer wird mit dem Hammer zugerichtet und einzeln genagelt. Kehlen, Grate und Kupferanschlüsse biegen wir selbst.</p>
+<h2>Zwei Hände. <em>Ein Hammer.</em></h2><p>Jeder Schiefer wird mit dem Hammer zugerichtet und einzeln genagelt. Kehlen, Grate und Kupferanschlüsse biegen wir selbst.</p>
 <a class="mehr" href="klempner.html">Rinnen und Kupfer</a>'''),
  (0, 'Karriere', 'h7', 'Junge Dachdeckerin sitzt bei Sonnenuntergang auf dem First', (40, 50), '''<span class="kicker">0 m · Dein Platz</span>
 <h2>Werde Teil <em>des Teams.</em></h2><div class="kin" aria-label="Was wir bieten"><span>Ausbildung</span><span>Feste Crew</span><span>Führerschein</span><span>Feierabend</span></div>
@@ -75,7 +79,7 @@ def station(i, s):
         lay = ''.join(f'<div class="dach" data-k="{k}">{bild("h4-" + k, alt, cls="") or b.img("k-" + k, alt)}</div>' for k in ('schiefer', 'anthrazit', 'zink'))
         extra = f'<div class="daecher">{lay}</div>'
     form = FORM if n == 'h9' else ''
-    return (f'<figure class="st{" sturm" if n == "h8" else ""}" data-i="{i}" data-h="{h}" style="--fx:{fx}%;--fy:{fy}%{f";--fxm:{MOBIL[n]}%" if n in MOBIL else ""}">{medium(n, alt, eager=i == 0)}{extra}</figure>',
+    return (f'<figure class="st{" sturm" if n == "h8" else ""}" data-i="{i}" data-h="{h}" data-n="{n}" style="--fx:{fx}%;--fy:{fy}%{f";--fxm:{MOBIL[n]}%" if n in MOBIL else ""}">{medium(n, alt, eager=i == 0)}{extra}</figure>',
             f'<div class="tx{" mit-form" if form else ""}" data-i="{i}" id="hm-{i+1}">{txt}{form}</div>')
 
 def index():
@@ -95,11 +99,30 @@ def index():
 </div></section>
 <section class="stimmen-hm" id="stimmen" aria-label="Stimmen"><div class="innen"><span class="kicker">Stimmen</span><h2>Was unten <em>ankommt.</em></h2>
 <div class="laufband">{stimmen}</div><p class="quelle">Erfundener Demo-Betrieb: noch keine echten Bewertungen. Im echten Einsatz stehen hier Google-Note, Anzahl und Link zum Profil.</p></div></section>
-</main>{b.fuss()}<script src="assets/js/hm.js?v={b.VER}" defer></script></body></html>'''
+</main>{b.fuss()}<script>window.HOCH={open(os.path.join(b.OUT, 'assets', 'js', 'hoch.json')).read() if os.path.exists(os.path.join(b.OUT, 'assets', 'js', 'hoch.json')) else '{}'};</script><script src="assets/js/hm.js?v={b.VER}" defer></script></body></html>'''
 
 b.index = index
 # Verweise der alten Dachlinie auf die Sinkflug-Stationen umbiegen (Unterseiten, Menü, Fuß)
 ZURUECK = {'sturmschaden': 8, 'dach-check': 3, 'steildach': 4, 'daemmung': 3, 'dachfenster': 5, 'solar': 2, 'flachdach': 2, 'klempner': 6, 'karriere': 7, 'kontakt': 9}
+HOCH_MQ = '(max-aspect-ratio: 2/3)'
+def hochformat(t, name):
+    import re, json
+    hp = os.path.join(b.OUT, 'assets', 'js', 'hoch.json')
+    box = json.load(open(hp)) if os.path.exists(hp) else {}
+    def ersetze(m):
+        tag = m.group(0); n = m.group(1)
+        if n not in box or '<picture' in t[max(0, m.start() - 9):m.start()]: return tag
+        cw = box[n][2]
+        # volle Ausschnittbreite als 1x-Quelle: Stationen zoomen bis 1,3x, Retina braucht ~1000 px, die Datei hat ~1130
+        return f'<picture><source media="{HOCH_MQ}" srcset="assets/img/{n}-hoch-{cw}.webp">{tag}</picture>'
+    if name == 'index':
+        return re.sub(r'<img[^>]*?src="assets/img/(h\d(?:-[a-z]+)?)-\d+\.webp"[^>]*>', ersetze, t)
+    # Unterseiten: nur das Kopfbild
+    m = re.search(r'<section class="u-hero"[^>]*>.*?</section>', t, flags=re.S)
+    if not m: return t
+    teil = re.sub(r'<img[^>]*?src="assets/img/([a-z0-9-]+?)-\d+\.webp"[^>]*>', ersetze, m.group(0), count=1)
+    return t[:m.start()] + teil + t[m.end():]
+
 def umbiegen():
     import re, glob
     for f in glob.glob(os.path.join(b.OUT, '*.html')):
@@ -115,6 +138,7 @@ def umbiegen():
             if tausch[1] == 'u-flachdach':
                 t = re.sub(r'<section class="u-block"><div class="bildreihe">.*?</div></section>', '', t, count=1, flags=re.S)
             t = t.replace(f'assets/img/{tausch[0]}-', f'assets/img/{tausch[1]}-')
+        t = hochformat(t, name)
         open(f, 'w').write(t)
 
 if __name__ == '__main__':

@@ -13,10 +13,13 @@
   function decken() {
     const W = sec.clientWidth, Hh = innerHeight;
     figs.forEach(f => {
-      const ar = 16 / 9, iw = Math.max(W, Hh * ar), ih = iw / ar;
-      const fx = parseFloat(f.style.getPropertyValue('--fx')) / 100, fy = parseFloat(f.style.getPropertyValue('--fy')) / 100;
+      const box = (window.HOCH || {})[f.dataset.n], hoch = box && matchMedia('(max-aspect-ratio: 2/3)').matches;
+      const ar = hoch ? .5625 : 16 / 9, iw = Math.max(W, Hh * ar), ih = iw / ar;
+      const fx = hoch ? .5 : parseFloat(f.style.getPropertyValue('--fx')) / 100, fy = hoch ? .5 : parseFloat(f.style.getPropertyValue('--fy')) / 100;
       $$('[style*="--px"]', f).forEach(p => {
         const px = parseFloat(p.style.getPropertyValue('--px')) / 100, py = parseFloat(p.style.getPropertyValue('--py')) / 100;
+        if (hoch) { const q = (px - box[0]) / box[1], syh = (py * ih - (ih - Hh) * fy) / Hh; if (q < .04 || q > .96 || syh > .52) { p.hidden = true; return; } p.hidden = false; p.style.setProperty('--sx', (clamp(((q * iw) - (iw - W) * fx) / W * 100, 9, 91)).toFixed(2)); p.style.setProperty('--sy', clamp(((py * ih) - (ih - Hh) * fy) / Hh * 100, 12, 88).toFixed(2)); p.classList.toggle('links', q > .55); return; }
+        p.hidden = false;
         const sx = clamp(((px * iw) - (iw - W) * fx) / W * 100, 9, 91); p.style.setProperty('--sx', sx.toFixed(2)); p.classList.toggle('links', sx > 52);
         p.style.setProperty('--sy', clamp(((py * ih) - (ih - Hh) * fy) / Hh * 100, 12, 88).toFixed(2));
       });
@@ -40,6 +43,7 @@
       f.style.transform = still ? '' : `scale(${s.toFixed(4)})`;
       f.classList.toggle('an', o > .5);
       const v = $('video', f);
+      if (v && 'lazy' in v.dataset && Math.abs(k - i) <= 1) { v.removeAttribute('data-lazy'); $$('source', v).forEach(q => q.src = q.dataset.src); v.preload = 'auto'; v.load(); }
       if (v && v.duration && o > 0) { const zt = k === i ? clamp(t / HALT) : 0; v.currentTime = zt * (v.duration - .05); }
     });
     if (blitz) blitz.style.opacity = hoch ? (Math.max(0, 1 - Math.abs(u - .45) * 7) * .85).toFixed(3) : 0;
@@ -56,6 +60,8 @@
   const tick = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(rahmen); } };
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', () => { decken(); tick(); });
+  // Handy hochkant: 9:16-Startbild als Poster
+  if (matchMedia('(max-aspect-ratio: 2/3)').matches) $$('video[data-poster-m]', sec).forEach(v => v.poster = v.dataset.posterM);
   decken(); rahmen();
 
   // Höhenmesser-Links springen zur Station

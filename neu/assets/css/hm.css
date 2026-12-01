@@ -11,7 +11,7 @@
 .hm .bilder,.hm .st{position:absolute;inset:0;margin:0}
 .hm .st{opacity:0;will-change:transform,opacity;transform-origin:var(--fx) var(--fy)}
 .hm .st.an{opacity:1}
-.hm .st>img,.hm .st>video,.hm .dach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx) var(--fy)}
+.hm .st img,.hm .st>video,.hm .dach img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx) var(--fy)}
 .hm .schleier{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(90deg,rgba(var(--hb-rgb),.82) 0,rgba(var(--hb-rgb),.45) calc(var(--rail) + 30%),transparent 62%),
   linear-gradient(0deg,rgba(var(--hb-rgb),.72),transparent 38%),linear-gradient(180deg,rgba(var(--hb-rgb),.55),transparent 22%)}
@@ -128,4 +128,20 @@
 .stoffe button small{font-size:13.5px}
 .hm .tx p.demo{font-size:14px!important}
 
-@media (max-width:860px){.ring span,.ring.links span{left:-100px;right:auto;top:-96px}.hm .st>img,.hm .st>video,.hm .dach img{object-position:var(--fxm,var(--fx)) var(--fy)}}
+@media (max-width:860px){.ring span,.ring.links span{left:-100px;right:auto;top:-96px}.hm .st img,.hm .st>video,.hm .dach img{object-position:var(--fxm,var(--fx)) var(--fy)}}
+
+/* Hochformat-Fassungen (9:16) auf Handys: Ausschnitt ist schon um das Motiv gelegt */
+.hm .st picture,.hm .dach picture{position:absolute;inset:0;display:block}
+@media (max-aspect-ratio:2/3){.hm .st img,.hm .dach img{object-position:50% 50%!important}}
+/* Höhenmesser: Zahl bleibt in ihrem Kasten */
+.hoehe .wert b{line-height:1.15;font-size:clamp(40px,5.2vw,84px)}
+/* Stimmen: erst ausblenden, dann die nächste einblenden (nie Text über Text) */
+.hm-stimme{transition:opacity .45s}.hm-stimme.an{transition:opacity .6s .45s}
+/* Mindestgröße 14 px für alle kleinen Texte */
+.hm-seite .kicker,.hm-seite .pin span,.hm-seite .pin b,.hm-stimme figcaption,.stimmen-hm .quelle,.stoffe button small{font-size:14px}
+/* Handy: dunkler Verlauf hinter jedem Textblock, damit Kicker/Titel auch über hellem Dach oder Himmel lesbar bleiben */
+.tx{isolation:isolate}
+@media (max-width:860px){.tx::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:-90px;bottom:calc(-1 * clamp(56px,12vh,120px));left:calc(-1 * (var(--rail) + var(--pad)));right:calc(-1 * var(--pad));background:linear-gradient(to top,rgba(var(--bg-rgb),.95) 0%,rgba(var(--bg-rgb),.86) 62%,rgba(var(--bg-rgb),0) 100%)}}
+/* Etiketten nur an der aktiven Station (kein Text über Text im Übergang) */
+.hm .st .pin span,.hm .st .ring span{transition:opacity .25s}
+.hm .st:not(.an) .pin span,.hm .st:not(.an) .ring span{opacity:0}
