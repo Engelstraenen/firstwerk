@@ -35,10 +35,10 @@ gh (Engelstraenen), sjinn in Chrome eingeloggt.
 - GitHub: github.com/Engelstraenen/firstwerk (öffentlich) · Pages: https://engelstraenen.github.io/firstwerk/ (Branch gh-pages per `git subtree split --prefix site -b gh-pages` + `git push -f origin gh-pages`)
 
 ## 8. Offene Fragen
-- Runde 3 (24.11.): Konzept OA-1 Höhenmeter / OA-2 Dachwetter / OA-3 Straßenzug? Name (Vorschlag OBENAUF)? Eugen: Von oben viel besser als Sturmnacht, aber Aufbau zu schematisch, keine -WERK-Namen.
-- Videos FWV-1…5 (konzepte/video-prompts.md) auf Dreamina, Konto seit 24.11. 06:35 dauerhaft belegt.
+- keine (Runde-3-Konzepte OA-1/2/3 und alte FWV-Videos sind durch WETTERSEITE erledigt).
 
 ## 9. Entschieden
+- 01.12.2026: Eugen: „WETTERSEITE bleibt“ (späte Antwort „1 Höhenmeter“ auf Runde 3 verworfen, keine zweite Seite).
 - 27.11.2026: Neubau V4: Eugen wählte Storyboard 2 „Die Dachlinie“ (Petrol #0f2b2f + Koralle #ff7a5c). Name WETTERSEITE Bedachungen (Eugen: nie wieder „-WERK“, FIRSTWERK klingt schlecht). Neue Seite in neu/ (tools/build5.py), Repo/Pages: wetterseite-site. Vorschau Port 4396.
 - 23.11.2026: Name FIRSTWERK, Stadt Dortmund (Annahme).
 - 23.11.2026: Storyboard 1 zu normal, 4 Helmkamera abgelehnt. Eugen will Vorschau-Seiten zu 2 Sturmnacht und 3 Von oben. Bilder gratis (975 Credits abgelehnt).
