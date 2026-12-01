@@ -38,10 +38,10 @@ LEIST = [  # (datei, name, kurz, kapitel)
 
 def kopf(titel, desc, preload=''):
     return f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{titel}</title><meta name="description" content="{html.escape(desc)}"><meta name="theme-color" content="#0f2b2f">
+<title>{titel}</title><meta name="description" content="{html.escape(desc)}"><meta name="theme-color" content="#101418">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>{preload}
 <link rel="stylesheet" href="assets/css/style.css?v={VER}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f2b2f'/%3E%3Cpath d='M2 26 30 8' stroke='%23ff7a5c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101418'/%3E%3Cpath d='M2 26 30 8' stroke='%23c8814f' stroke-width='3'/%3E%3C/svg%3E">
 </head>'''
 
 def leiste(start=False):
@@ -316,4 +316,5 @@ def main():
             if not os.path.exists(os.path.join(OUT, s)): fehl.append((n, s))
     print(len(seiten), 'Seiten', 'Fehler:', fehl or 'keine')
     open(os.path.join(OUT, '.nojekyll'), 'w').close()
-main()
+if __name__ == '__main__':
+    main()

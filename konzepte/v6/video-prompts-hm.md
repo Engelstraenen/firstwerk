@@ -1,0 +1,12 @@
+# WETTERSEITE V6 Höhenmeter – Sinkflug-Filme (Dreamina Seedance 2.5 · 720P · Unlimited · 15 s · NUR First Frame = h<n>)
+Regeln: ein Zug 15 s, Aktion ab Bild 1, kein Endbild, nie „drone“ (→ „the camera itself is never visible“), danach Real-ESRGAN 4K, Scroll-Film all-intra.
+
+HMV-1 (First Frame HM-H1, 300 m Stadt): One continuous first-person camera flight, ACTION STARTS IMMEDIATELY IN THE VERY FIRST FRAME. The camera slowly and steadily descends from high above the old town at blue hour and glides forward toward the steep slate roofs in the middle of the frame, the church spires stay on the left, warm street lights flicker in the lanes, the last copper glow on the horizon. Smooth, calm, no sudden moves. The camera itself is NEVER visible, NO drone, NO quadcopter, NO aircraft in the frame. Photorealistic, no cuts, no text.
+
+HMV-3 (HM-H3, 60 m Wärmebild): One continuous shot, action from the very first frame. The camera hovers above the slate roof and slowly moves forward and down toward the chimney, the thermal-coloured area on the roof gently pulses, the bright warm spot near the chimney stays in the centre, the blurred propeller in the lower left corner keeps spinning. Photorealistic, no cuts, no text.
+
+HMV-5 (HM-H5, 5 m Crew): One continuous shot, slow gentle push-in, action from the very first frame. The roofer on the right keeps waving with his gloved hand and smiles, then turns back and presses the ridge tile down; the roofer on the left keeps fixing the ridge tile with both hands. Both stay roped to the ridge and stay in frame the whole time, nobody leaves. Town roofs behind slightly out of focus. Photorealistic, natural motion, no cuts, no text.
+
+HMV-7 (HM-H7, 0 m Sonnenuntergang): One continuous shot, slow lateral camera move from left to right, action from the very first frame. The young female roofer sits on the ridge, breathes, turns her head slowly toward the city and smiles, the sun sinks a little lower, warm light flickers on her helmet, a few birds cross the sky far away. She stays seated in the same place the whole time. Photorealistic, natural motion, no cuts, no text.
+
+HMV-8 (HM-H8, Sturm): One continuous shot, the camera slowly drifts forward over the old town at night, action from the very first frame. Heavy rain streaks, dark clouds move fast, two bright lightning flashes light up the city and the church spires, wet roofs reflect the orange street lights. The camera itself is NEVER visible, NO drone, NO aircraft. Photorealistic, no cuts, no text.
