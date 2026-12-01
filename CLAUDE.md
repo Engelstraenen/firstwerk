@@ -30,6 +30,7 @@ gh (Engelstraenen), sjinn in Chrome eingeloggt.
 - sjinn-Warteschlange: tools/sjinn_fw.js in den sjinn-Tab einspielen, `FWQ.go()`. Einspielen ohne Abtippen: im Tab ein `<input type=file id=fwjs aria-label="FW script loader">` anlegen, Datei per Chrome-`file_upload` hineinladen, dann `(0,eval)(await fwjs.files[0].text())` (getestet 24.11.2026). Edits mit Referenz: Bild per `file_upload` in den Asset-Dialog laden (neuestes steht vorn, per Dateigröße prüfen), dann `FWQ.addRef('<ID>', '<url>')`.
 
 ## 7b. Live
+- V6 Höhenmeter (seit 01.12.2026): Bauen tools/build6.py (nutzt build5 für Unterseiten), Bilder tools/assets6.py (assets-roh/v6/HM-*), Prüfen tools/check6.py + tools/dubletten6.py, Abnahme tools/abnahme6.py → Artifact PWLyB13V7ADYvEFkGmeK5W, Veröffentlichen tools/publish6.sh, sjinn-Warteschlange tools/sjinn_hm.js (GPT Image 2, 4K, max. 2 Plätze), Filme konzepte/v6/video-prompts-hm.md (offen).
 - WETTERSEITE (seit 27.11.2026): Repo https://github.com/Engelstraenen/wetterseite-site · Pages https://engelstraenen.github.io/wetterseite-site/ · Abnahme https://claude.ai/artifact/PWLyB13V7ADYvEFkGmeK5W · Veröffentlichen: tools/publish5.sh (commit-tree, nie subtree split) · Bauen: tools/build5.py, Bilder tools/assets5.py, Prüfen tools/check5.py, Abnahme tools/abnahme5.py, Filme tools/upscale4k.sh + tools/vid4k.sh
 - Alt (FIRSTWERK, Runde 1/2):
 - GitHub: github.com/Engelstraenen/firstwerk (öffentlich) · Pages: https://engelstraenen.github.io/firstwerk/ (Branch gh-pages per `git subtree split --prefix site -b gh-pages` + `git push -f origin gh-pages`)
@@ -38,7 +39,7 @@ gh (Engelstraenen), sjinn in Chrome eingeloggt.
 - keine (Runde-3-Konzepte OA-1/2/3 und alte FWV-Videos sind durch WETTERSEITE erledigt).
 
 ## 9. Entschieden
-- 01.12.2026: Eugen: „WETTERSEITE bleibt“ (späte Antwort „1 Höhenmeter“ auf Runde 3 verworfen, keine zweite Seite).
+- 01.12.2026: Eugen: „Die Seite ist Katastrophe mit diesem Split … Höhenmeter sollte es werden.“ → WETTERSEITE V6 = Storyboard OA-1a „Höhenmeter“ (Sinkflug 300 m → 0 m, Höhenmesser als Navigation), Farbwelt Schiefer-Anthrazit #101418 + Kupfer #c8814f für die ganze Seite, Unterseiten ohne Split. Name bleibt WETTERSEITE.
 - 27.11.2026: Neubau V4: Eugen wählte Storyboard 2 „Die Dachlinie“ (Petrol #0f2b2f + Koralle #ff7a5c). Name WETTERSEITE Bedachungen (Eugen: nie wieder „-WERK“, FIRSTWERK klingt schlecht). Neue Seite in neu/ (tools/build5.py), Repo/Pages: wetterseite-site. Vorschau Port 4396.
 - 23.11.2026: Name FIRSTWERK, Stadt Dortmund (Annahme).
 - 23.11.2026: Storyboard 1 zu normal, 4 Helmkamera abgelehnt. Eugen will Vorschau-Seiten zu 2 Sturmnacht und 3 Von oben. Bilder gratis (975 Credits abgelehnt).
