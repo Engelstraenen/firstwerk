@@ -27,18 +27,18 @@ with sync_playwright() as p:
         pg.close()
     b.close()
 T = open(os.path.join(ROOT, 'abnahme', 'abnahme.html')).read()
-daten = r"""const STAND = '01.12.2026';
-const STATUS = [['ok','Storyboard 1a „Höhenmeter“ 1:1 im Aufbau'],['ok','9 Storyboard-Fotos + 3 Dach-Varianten, 4K-Klasse (3584 px), 0 Credits'],['warn','Sinkflug-Filme: noch 0 von 5 (Dreamina belegt), bis dahin Zoom-Sinkflug aus den Fotos'],['ok','12 Unterseiten im neuen Look, ohne Split'],['ok','8 Ansichten geprüft (Handy 360/390/430, quer, Laptop 1081–1600)'],['ok','0 Konsolenfehler, kein Bild doppelt']];
+daten = r"""const STAND = '02.12.2026';
+const STATUS = [['ok','Storyboard 1a „Höhenmeter“ 1:1 im Aufbau'],['ok','9 Storyboard-Fotos + 3 Dach-Varianten, 4K-Klasse (3584 px), 0 Credits'],['ok','5 Sinkflug-Filme (300 m, 60 m, 5 m, 0 m, Sturm) spulen mit dem Scroll, aus 720p auf 4K hochgerechnet, Handy mit eigener 9:16-Datei, iPhone-Test 5/5'],['ok','12 Unterseiten im neuen Look, ohne Split'],['ok','Handy-Prüfung: 4 Größen + quer, 13 Seiten, 0 Befunde'],['ok','0 Konsolenfehler, kein Bild doppelt']];
 const PAGES = [
  {key:'', title:'Startseite „Höhenmeter“', sb:'Storyboard 1a', p:[
-  ['300 m · Wir fangen oben an','ok','Altstadt zur blauen Stunde aus 300 m, Höhenmesser links in Kupfer zählt beim Scrollen bis 0 m mit und ist die Navigation (Hover/Tippen springt zur Station).'],
+  ['300 m · Wir fangen oben an','ok','Film: Sinkflug über die Altstadt zur blauen Stunde aus 300 m, Höhenmesser links in Kupfer zählt beim Scrollen bis 0 m mit und ist die Navigation (Hover/Tippen springt zur Station).'],
   ['120 m · Vier Dächer, vier Crews','ok','Viertel von oben, vier pulsierende Baustellen-Punkte mit Etikett (als Beispiel markiert). Im Storyboard „Unsere Projekte live auf den Dächern“, Text leicht anders.'],
-  ['60 m · Dach-Check per Drohne','ok','Drohne über dem Schieferdach, Wärmebild mit Ring um die feuchte Stelle am Schornstein, 20–30 % Wärmeverlust übers Dach (Umweltbundesamt).'],
+  ['60 m · Dach-Check per Drohne','ok','Film: Drohne über dem Schieferdach, Wärmebild mit Ring um die feuchte Stelle am Schornstein, 20–30 % Wärmeverlust übers Dach (Umweltbundesamt).'],
   ['20 m · Ihr Dach','ok','Konfigurator: Schiefer, Ton rot, Ton anthrazit, Stehfalz Zink. Vier deckungsgleiche Fotos (Versatz 0 px), das Dach deckt sich von oben nach unten neu ein. Material-Namen auf Deutsch statt Englisch wie im Storyboard.'],
-  ['5 m · Seil, Gurt, Helm','ok','Zwei angeseilte Dachdecker auf dem First, einer winkt in die Kamera.'],
+  ['5 m · Seil, Gurt, Helm','ok','Film: Zwei angeseilte Dachdecker auf dem First, einer winkt in die Kamera.'],
   ['2 m · Handwerk im Detail','ok','Schieferhammer richtet den Stein zu, Splitter fliegen.'],
-  ['0 m · Werde Teil des Teams','ok','Dachdeckerin auf dem First im Sonnenuntergang, Vorteile fahren einzeln als große Schrift rein, Bewerbung in 60 Sekunden.'],
-  ['300 m · Notdienst','ok','Blitz, der Höhenmesser springt von 0 zurück auf 300 m. Gewitter über der Altstadt, Live-Böen Dortmund, Sturmschaden melden.'],
+  ['0 m · Werde Teil des Teams','ok','Film: Dachdeckerin auf dem First im Sonnenuntergang, Vorteile fahren einzeln als große Schrift rein, Bewerbung in 60 Sekunden.'],
+  ['300 m · Notdienst','ok','Blitz, der Höhenmesser springt von 0 zurück auf 300 m. Film: Gewitter über der Altstadt, Live-Böen Dortmund, Sturmschaden melden.'],
   ['0 m · Lassen Sie uns starten','ok','Blick vom First im Morgenlicht, Rückruf-Formular (Demo). Darunter die Stimmen (Beispiele) und der Fuß.']]},
 ];"""
 T = re.sub(r"const STAND = .*?\];(?=document\.getElementById\('stand'\))", lambda m: daten, T, count=1, flags=re.S)
