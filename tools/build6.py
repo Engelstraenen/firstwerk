@@ -21,8 +21,14 @@ def medium(n, alt, eager=False):
         pd = f'assets/video/{n}-poster-d.webp'; pm = f'assets/video/{n}-poster-m.webp'
         src = lambda a: ('src' if eager else 'data-src') + f'="assets/video/{n}-{a}.mp4?v={b.VER}"'
         quellen = (f'<source media="(max-aspect-ratio: 2/3)" {src("m")} type="video/mp4">' if hm else '') + f'<source {src("d")} type="video/mp4">'
-        return (f'<video class="film" muted playsinline preload="{"auto" if eager else "none"}"{"" if eager else " data-lazy"} poster="{pd}" '
-                f'data-poster-m="{pm if hm else pd}" aria-label="{html.escape(alt)}">{quellen}</video>')
+        # Startbild nur in der passenden Fassung: erster Film setzt es sofort per Inline-Skript (vor dem Laden),
+        # die anderen bekommen es erst kurz vor ihrer Station von hm.js (sonst lädt das Handy 10 Startbilder auf einmal)
+        v = (f'<video class="film" muted playsinline preload="{"metadata" if eager else "none"}"{"" if eager else " data-lazy"} '
+             f'data-poster-d="{pd}" data-poster-m="{pm if hm else pd}" aria-label="{html.escape(alt)}">{quellen}</video>')
+        if eager:
+            v += ("<script>(function(v){v.poster=matchMedia('(max-aspect-ratio: 2/3)').matches?v.dataset.posterM:v.dataset.posterD})"
+                  "(document.currentScript.previousElementSibling)</script>")
+        return v
     return bild(n, alt, eager)
 
 # Ersatz, solange die Storyboard-Fotos (HM-H*) noch rendern. Wird automatisch abgelöst, sobald h<n> existiert.

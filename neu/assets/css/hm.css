@@ -145,3 +145,4 @@
 /* Etiketten nur an der aktiven Station (kein Text über Text im Übergang) */
 .hm .st .pin span,.hm .st .ring span{transition:opacity .25s}
 .hm .st:not(.an) .pin span,.hm .st:not(.an) .ring span{opacity:0}
+@media (max-height:520px) and (orientation:landscape){.hoehe .wert b{font-size:30px}}

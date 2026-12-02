@@ -43,7 +43,7 @@
       f.style.transform = still ? '' : `scale(${s.toFixed(4)})`;
       f.classList.toggle('an', o > .5);
       const v = $('video', f);
-      if (v && 'lazy' in v.dataset && Math.abs(k - i) <= 1) { v.removeAttribute('data-lazy'); $$('source', v).forEach(q => q.src = q.dataset.src); v.preload = 'auto'; v.load(); }
+      if (v && 'lazy' in v.dataset && Math.abs(k - i) <= 1) { v.removeAttribute('data-lazy'); v.poster = matchMedia('(max-aspect-ratio: 2/3)').matches ? v.dataset.posterM : v.dataset.posterD; $$('source', v).forEach(q => q.src = q.dataset.src); v.preload = 'auto'; v.load(); }
       if (v && v.duration && o > 0) { const zt = k === i ? clamp(t / HALT) : 0; v.currentTime = zt * (v.duration - .05); }
     });
     if (blitz) blitz.style.opacity = hoch ? (Math.max(0, 1 - Math.abs(u - .45) * 7) * .85).toFixed(3) : 0;
@@ -59,9 +59,10 @@
   }
   const tick = () => { if (!laeuft) { laeuft = true; requestAnimationFrame(rahmen); } };
   addEventListener('scroll', tick, { passive: true });
+  // Film fertig geladen, während man schon auf der Station steht: sofort an die richtige Stelle spulen
+  $$('video', sec).forEach(v => { v.addEventListener('loadedmetadata', tick); v.addEventListener('loadeddata', tick); });
   addEventListener('resize', () => { decken(); tick(); });
   // Handy hochkant: 9:16-Startbild als Poster
-  if (matchMedia('(max-aspect-ratio: 2/3)').matches) $$('video[data-poster-m]', sec).forEach(v => v.poster = v.dataset.posterM);
   decken(); rahmen();
 
   // Höhenmesser-Links springen zur Station
