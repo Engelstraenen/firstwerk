@@ -146,3 +146,8 @@
 .hm .st .pin span,.hm .st .ring span{transition:opacity .25s}
 .hm .st:not(.an) .pin span,.hm .st:not(.an) .ring span{opacity:0}
 @media (max-height:520px) and (orientation:landscape){.hoehe .wert b{font-size:30px}}
+/* Film lädt: Kupferlinie am unteren Bühnenrand füllt sich, danach weg (08.12.2026) */
+.hm .st .lade{position:absolute;left:var(--rail);right:0;bottom:0;height:3px;z-index:2;background:rgba(255,255,255,.12);opacity:0;transition:opacity .4s;pointer-events:none}
+.hm .st .lade::after{content:"";position:absolute;inset:0;background:var(--ku);transform-origin:0 50%;transform:scaleX(var(--lade,0));transition:transform .2s linear}
+.hm .st.laedt .lade{opacity:1}
+.hm .st>video.anlauf{transition:opacity .4s;z-index:1}.hm .st>video.anlauf.weg{opacity:0}

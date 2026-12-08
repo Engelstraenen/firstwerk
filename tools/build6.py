@@ -19,16 +19,22 @@ def medium(n, alt, eager=False):
     if os.path.exists(d):
         hm = os.path.exists(os.path.join(b.VID, n + '-m.mp4'))
         pd = f'assets/video/{n}-poster-d.webp'; pm = f'assets/video/{n}-poster-m.webp'
-        src = lambda a: ('src' if eager else 'data-src') + f'="assets/video/{n}-{a}.mp4?v={b.VER}"'
-        quellen = (f'<source media="(max-aspect-ratio: 2/3)" {src("m")} type="video/mp4">' if hm else '') + f'<source {src("d")} type="video/mp4">'
-        # Startbild nur in der passenden Fassung: erster Film setzt es sofort per Inline-Skript (vor dem Laden),
-        # die anderen bekommen es erst kurz vor ihrer Station von hm.js (sonst lädt das Handy 10 Startbilder auf einmal)
-        v = (f'<video class="film" muted playsinline preload="{"metadata" if eager else "none"}"{"" if eager else " data-lazy"} '
-             f'data-poster-d="{pd}" data-poster-m="{pm if hm else pd}" aria-label="{html.escape(alt)}">{quellen}</video>')
+        url = lambda a: f'assets/video/{n}-{a}.mp4?v={b.VER}'
+        # KEIN src im HTML: hm.js lädt die passende Datei komplett (fetch -> Blob) und setzt sie genau einmal.
+        # Gestreamte all-intra-Filme blieben beim Scroll-Spulen stehen (seeking, readyState 1) = sah aus wie Fotos (Fehler 08.12.2026).
+        v = (f'<video class="film" muted playsinline preload="none" data-film data-d="{url("d")}" data-m="{url("m" if hm else "d")}" '
+             f'data-poster-d="{pd}" data-poster-m="{pm if hm else pd}" aria-label="{html.escape(alt)}"></video>')
         if eager:
-            v += ("<script>(function(v){v.poster=matchMedia('(max-aspect-ratio: 2/3)').matches?v.dataset.posterM:v.dataset.posterD})"
-                  "(document.currentScript.previousElementSibling)</script>")
-        return v
+            # Anlauf: die ersten 5 s als kleiner, normal laufender Film (Handy 2,5 MB, Laptop 3,7 MB), damit sich ab der
+            # ersten Sekunde etwas bewegt, während der Scroll-Film im Hintergrund komplett lädt. hm.js übergibt dann nahtlos.
+            a = lambda x: f'assets/video/{n}-anlauf-{x}.mp4?v={b.VER}'
+            if os.path.exists(os.path.join(b.VID, n + '-anlauf-d.mp4')):
+                v += (f'<video class="film anlauf" autoplay muted playsinline preload="auto" aria-hidden="true">'
+                      f'<source media="(max-aspect-ratio: 2/3)" src="{a("m")}" type="video/mp4"><source src="{a("d")}" type="video/mp4"></video>')
+            # Startbild sofort, passend zum Gerät (die anderen setzt hm.js kurz vor ihrer Station)
+            v += ("<script>(function(f){var p=matchMedia('(max-aspect-ratio: 2/3)').matches?'M':'D',s=f.querySelector('video[data-film]');"
+                  "f.querySelectorAll('video').forEach(function(x){x.poster=s.dataset['poster'+p]})})(document.currentScript.parentNode)</script>")
+        return v + '<i class="lade" aria-hidden="true"></i>'
     return bild(n, alt, eager)
 
 # Ersatz, solange die Storyboard-Fotos (HM-H*) noch rendern. Wird automatisch abgelöst, sobald h<n> existiert.
