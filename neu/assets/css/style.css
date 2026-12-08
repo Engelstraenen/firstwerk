@@ -1,7 +1,7 @@
 /* WETTERSEITE Bedachungen – „Die Dachlinie“ (Petrol + Koralle) */
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader.woff2?v=2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(../fonts/newsreader-italic.woff2?v=2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../fonts/inter-tight.woff2?v=2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 :root{
   --bg:#101418; --bg-rgb:16,20,24; --bg2:#0b0e11; --bg3:#1a2027;
   --or:#c8814f; --or-rgb:200,129,79; --on-or:#1a0e06;
@@ -306,3 +306,4 @@ body.hell{background:var(--paper);color:var(--paper-ink)}
 .menu small,nav small,.leiste small,[class*=menue] small{font-size:14px!important}
 .faq details:not([open])>:not(summary){display:none}
 .stimme small{font-size:14px!important}
+.klein a.fassung{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}

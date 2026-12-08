@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Prüft: kein Bild/Film doppelt (innerhalb einer Seite und seitenübergreifend), keine Zwischenbilder x-*. Start: python3 tools/dubletten6.py"""
-import re, glob, os, collections
+import re, glob, os, collections, sys
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'neu')
+if len(sys.argv) > 1: OUT = os.path.join(OUT, sys.argv[1])  # z. B. minimal
 wo = collections.defaultdict(list); fehler = []
 for f in sorted(glob.glob(os.path.join(OUT, '*.html'))):
     t = open(f).read(); n = os.path.basename(f)

@@ -1,0 +1,181 @@
+/* Ruhige Fassung (Minimal) – gleiche Farbwelt Schiefer #101418 + Kupfer #c8814f, Papier #f3efe8.
+   Kein Scroll-Film, keine Block-Einblendungen. Bewegung nur: Hero-Titel beim Laden, Materialwechsel, Hover. */
+.min{--rand:clamp(20px,5vw,96px);--breit:1680px;--linie:rgba(22,27,32,.14);--leise:#5a636b}
+.min main{overflow:clip}
+.min .kicker{display:inline-block;font:600 13px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.min h1,.min h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance}
+.min h1 em,.min h2 em{font-style:italic;color:var(--or)}
+.min .quelle{display:block;font-size:14px;color:inherit;opacity:.65;margin-top:10px}
+.min .mehr{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:18px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.min .mehr::after{content:"→";transition:transform .25s}
+.min .mehr:hover::after{transform:translateX(4px)}
+.min .reihe{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:28px}
+.min .reihe .mehr{margin-top:0}
+
+/* 1 · Hero randlos */
+.m-hero{position:relative;height:100svh;min-height:560px;color:var(--ink);overflow:hidden}
+.m-hero-bild,.m-hero-bild picture{position:absolute;inset:0}
+.m-hero-bild img{width:100%;height:100%;object-fit:cover;max-width:none}
+.m-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(var(--bg-rgb),.9),rgba(var(--bg-rgb),.15) 58%,rgba(var(--bg-rgb),.4))}
+.m-hero-text{position:absolute;z-index:2;left:var(--rand);right:var(--rand);bottom:calc(10svh + env(safe-area-inset-bottom));max-width:min(860px,100%);animation:m-rein 1s .1s both}
+.m-hero h1{font-size:clamp(46px,7.4vw,124px);line-height:.96;margin-top:18px}
+.m-hero p{font-size:clamp(17px,1.35vw,21px);max-width:560px;margin-top:20px;color:rgba(var(--ink-rgb),.88)}
+.m-bildzeile{position:absolute;z-index:2;right:var(--rand);bottom:calc(10svh + env(safe-area-inset-bottom));writing-mode:vertical-rl;transform:rotate(180deg);font-size:14px;letter-spacing:.08em;color:rgba(var(--ink-rgb),.7)}
+@keyframes m-rein{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* gemeinsame Kopfzeile von Abschnitten */
+.m-kopfzeile{max-width:var(--breit);margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 6vw;align-items:end}
+.m-kopfzeile .kicker{grid-column:1/-1}
+.m-kopfzeile h2{font-size:clamp(36px,4.6vw,76px);line-height:1}
+.m-kopfzeile p{max-width:520px;font-size:18px}
+
+/* 2 · Register der Leistungen (Papier) */
+.m-register{background:var(--paper);color:var(--paper-ink);padding:clamp(80px,11vw,170px) var(--rand) clamp(60px,8vw,120px)}
+.m-register .m-kopfzeile p{color:var(--leise)}
+.m-register ol{list-style:none;max-width:var(--breit);margin:clamp(48px,6vw,90px) auto 0;display:grid;grid-template-columns:1fr 1fr;column-gap:6vw;border-top:1px solid var(--linie)}
+.m-register li{border-bottom:1px solid var(--linie)}
+.m-register a{display:grid;grid-template-columns:44px 1fr auto;grid-template-rows:auto auto;column-gap:14px;align-items:baseline;padding:22px 0;text-decoration:none;min-height:44px}
+.m-register small{font:500 14px var(--sans);color:var(--leise);grid-row:1/3}
+.m-register b{font:400 clamp(24px,2.1vw,34px)/1.1 var(--serif);transition:color .25s}
+.m-register span{grid-column:2;font-size:15px;color:var(--leise);margin-top:6px}
+.m-register i{grid-row:1;grid-column:3;font-style:normal;font-size:22px;color:var(--or);transition:transform .25s}
+.m-register a:hover b,.m-register a:focus-visible b{color:var(--or)}
+.m-register a:hover i{transform:translateX(6px)}
+
+/* 3 · Stationen */
+.m-papier{background:var(--paper);color:var(--paper-ink)}
+.m-st{max-width:var(--breit);margin:0 auto;padding:clamp(70px,9vw,150px) var(--rand);display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,7fr) minmax(0,4fr);gap:0 clamp(24px,3.4vw,64px);align-items:start}
+.m-papier .m-st+.m-st{border-top:1px solid var(--linie)}
+.m-hoehe{display:grid;gap:6px;position:sticky;top:calc(var(--kopf) + 24px);padding-top:6px}
+.m-hoehe b{font:400 clamp(26px,2.4vw,40px)/1 var(--serif);font-variant-numeric:tabular-nums}
+.m-hoehe span{font-size:14px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.m-hoehe::after{content:"";width:28px;height:2px;background:var(--or);margin-top:8px}
+.m-bild{position:relative;margin:0;overflow:hidden;background:#d9d3c8}
+.m-bild img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;max-width:none}
+.m-text{padding-top:6px}
+.m-text h2{font-size:clamp(34px,3.6vw,60px);line-height:1.02;margin-top:14px}
+.m-text p{margin-top:16px;font-size:18px;max-width:46ch}
+.m-papier .m-text p,.m-papier .quelle{color:#3d454c}
+.m-text .zahl{display:grid;gap:4px;margin-top:28px;padding-top:20px;border-top:1px solid var(--linie);max-width:340px}
+.m-text .zahl b{font:400 clamp(40px,4vw,64px)/1 var(--serif);color:var(--or)}
+.m-text .zahl span{font-size:15px}
+.m-st.rechts{grid-template-columns:minmax(90px,1fr) minmax(0,4fr) minmax(0,7fr)}
+.m-st.rechts .m-bild{grid-column:3;grid-row:1}
+.m-st.rechts .m-text{grid-column:2;grid-row:1}
+
+/* 120 m: Bild in 16:9, damit die Baustellen-Nummern exakt sitzen */
+.m-st.breit .m-bild img{aspect-ratio:16/9}
+.m-pins{position:absolute;inset:0}
+.m-pin{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--on-or);font:600 14px/30px var(--sans);text-align:center;box-shadow:0 0 0 6px rgba(var(--or-rgb),.25)}
+.m-baustellen{list-style:none;counter-reset:b;margin-top:26px;border-top:1px solid var(--linie)}
+.m-baustellen li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--linie)}
+.m-baustellen li::before{content:counter(b);font:600 15px var(--sans);color:var(--or);grid-row:1/3}
+.m-baustellen b{font-weight:500}
+.m-baustellen span{font-size:15px;color:#4c555c}
+
+/* 20 m: Material */
+.m-material{grid-template-columns:minmax(90px,1fr) minmax(0,11fr)}
+.m-material .m-text{max-width:720px}
+.m-konf{grid-column:2;margin-top:clamp(32px,4vw,56px)}
+.m-konf .info{max-width:60ch}
+
+/* 5 m + 0 m auf Schiefer */
+.min main>.m-st{color:var(--ink)}
+.min main>.m-st .m-bild{background:var(--bg3)}
+.min main>.m-st .m-text p{color:rgba(var(--ink-rgb),.85)}
+.m-vorteile{list-style:none;margin-top:26px;border-top:1px solid rgba(var(--ink-rgb),.16)}
+.m-vorteile li{font:400 clamp(26px,2.4vw,38px)/1.15 var(--serif);padding:12px 0;border-bottom:1px solid rgba(var(--ink-rgb),.16);display:flex;gap:16px;align-items:baseline}
+.m-vorteile{counter-reset:v}
+.m-vorteile li::before{counter-increment:v;content:"0" counter(v);font:500 14px var(--sans);color:var(--or)}
+
+/* 2 m: Bildband über die ganze Breite */
+.m-band figure{margin:0;height:min(78svh,920px);overflow:hidden}
+.m-band figure img,.m-band picture{display:block;width:100%;height:100%;object-fit:cover;max-width:none}
+.m-band-text{max-width:var(--breit);margin:0 auto;padding:clamp(48px,6vw,96px) var(--rand) clamp(70px,9vw,150px);display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,11fr);gap:0 clamp(24px,3.4vw,64px)}
+.m-band .m-text{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 clamp(24px,4vw,80px);align-items:end}
+.m-band .m-text .kicker{grid-column:1/-1}
+.m-band .m-text h2{grid-column:1}
+.m-band .m-text p{grid-column:2;margin-top:0;color:rgba(var(--ink-rgb),.85)}
+.m-band .m-text .mehr{grid-column:2;justify-self:start}
+
+/* Notdienst */
+.m-sturm{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:var(--ink)}
+.m-sturm-bild,.m-sturm-bild picture{position:absolute;inset:0}
+.m-sturm-bild img{width:100%;height:100%;object-fit:cover;max-width:none}
+.m-sturm::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(var(--bg-rgb),.92),rgba(var(--bg-rgb),.55) 50%,rgba(var(--bg-rgb),.2))}
+.m-sturm-text{position:relative;z-index:2;max-width:calc(var(--breit) + 2*var(--rand));width:100%;margin:0 auto;padding:clamp(70px,9vw,140px) var(--rand)}
+.m-sturm-text h2{font-size:clamp(36px,4.6vw,76px);line-height:1;margin-top:14px;max-width:14ch}
+.m-sturm-text p{max-width:48ch;margin-top:18px;font-size:18px;color:rgba(var(--ink-rgb),.88)}
+
+/* Kontakt */
+.m-kontakt{max-width:var(--breit);margin:0 auto;padding:clamp(70px,9vw,150px) var(--rand);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,96px);align-items:start}
+.m-kontakt .m-bild img{aspect-ratio:4/5}
+.m-kontakt .m-text p{color:rgba(var(--ink-rgb),.85)}
+.m-kontakt .form{margin-top:30px;max-width:560px}
+.m-kontakt .danke{margin-top:30px}
+
+/* Stimmen ganz unten, vor dem Fuß */
+.m-stimmen{background:var(--paper);color:var(--paper-ink);padding:clamp(80px,10vw,160px) var(--rand)}
+.m-stimmen .quelle{color:var(--leise)}
+.m-zitate{max-width:var(--breit);margin:clamp(40px,5vw,80px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--linie)}
+.m-zitate figure{margin:0;padding:clamp(28px,3vw,48px) clamp(0px,3vw,48px) clamp(28px,3vw,48px) 0;border-bottom:1px solid var(--linie)}
+.m-zitate figure:nth-child(2n){padding-left:clamp(20px,3vw,48px);border-left:1px solid var(--linie)}
+.m-zitate blockquote{font:400 clamp(24px,2.2vw,34px)/1.25 var(--serif)}
+.m-zitate figcaption{margin-top:14px;font-size:14px;color:var(--leise)}
+
+/* Fuß: Link zur anderen Fassung (gilt in beiden Fassungen) */
+.fuss .klein a.fassung,.klein a.fassung{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+
+/* Unterseiten ruhiger: keine Einflug-Animation, Diagramme stehen sofort */
+.min .u-hero{height:100svh;min-height:560px}
+.min .u-hero .txt{animation:m-rein .8s .1s both;filter:none}
+.min .u-diag .r i::before,.min .diag .r i::before{transition:none}
+.min .wetter i{animation:none}
+
+/* Handy */
+@media (max-width:1100px){
+  .m-st,.m-st.rechts{grid-template-columns:minmax(70px,1fr) minmax(0,9fr)}
+  .m-st .m-bild,.m-st.rechts .m-bild{grid-column:2;grid-row:1}
+  .m-st .m-text,.m-st.rechts .m-text{grid-column:2;grid-row:2;margin-top:36px}
+  .m-st .m-hoehe{grid-row:1/3}
+  .m-material .m-text{grid-row:1}.m-konf{grid-row:2}
+}
+@media (max-width:760px){
+  .m-hero-text{bottom:calc(8svh + env(safe-area-inset-bottom))}
+  .m-hero h1{font-size:clamp(44px,13vw,64px)}
+  .m-bildzeile{display:none}
+  .m-kopfzeile{grid-template-columns:1fr}
+  .m-register ol{grid-template-columns:1fr}
+  .m-st,.m-st.rechts,.m-material{display:block;padding-top:64px;padding-bottom:72px}
+  .m-hoehe{position:static;grid-template-columns:auto 1fr;align-items:baseline;gap:12px;margin-bottom:22px}
+  .m-hoehe::after{display:none}
+  .m-st .m-text,.m-st.rechts .m-text{margin-top:28px}
+  .m-bild img{aspect-ratio:4/5}
+  .m-st.breit .m-bild img{aspect-ratio:16/9}
+  .m-pin{width:24px;height:24px;font-size:13px;line-height:24px;box-shadow:0 0 0 4px rgba(var(--or-rgb),.25)}
+  .m-konf{margin-top:28px}
+  .m-band figure{height:72svh}
+  .m-band-text{display:block}
+  .m-band .m-text{display:block}
+  .m-band .m-text p{margin-top:16px}
+  .m-sturm{min-height:88svh}
+  .m-sturm::after{background:linear-gradient(0deg,rgba(var(--bg-rgb),.94),rgba(var(--bg-rgb),.45) 60%,rgba(var(--bg-rgb),.3))}
+  .m-kontakt{grid-template-columns:1fr}
+  .m-kontakt .m-bild img{aspect-ratio:4/5}
+  .m-zitate{grid-template-columns:1fr}
+  .m-zitate figure:nth-child(2n){padding-left:0;border-left:0}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .m-hero-text{bottom:24px}.m-hero h1{font-size:clamp(34px,6vw,52px)}.m-hero p{display:none}
+  .m-bild img,.m-kontakt .m-bild img{aspect-ratio:16/9}
+  .m-band figure{height:88svh}
+}
+@media (prefers-reduced-motion:reduce){.m-hero-text,.min .u-hero .txt{animation:none}}
+.m-papier .m-text .zahl span{color:#3d454c}
+/* Unterseiten: Titel unten über dem Verlauf wie auf der Startseite, Raster breiter */
+.min .u-hero .txt.to{top:auto;left:var(--rand);right:var(--rand);bottom:calc(96px + env(safe-area-inset-bottom));max-width:min(900px,100%)}
+.min .u-hero .txt h1{font-size:clamp(42px,6.4vw,104px);line-height:.98}
+.min .u-hero .zurueck{left:var(--rand);bottom:calc(28px + env(safe-area-inset-bottom))}
+.min .u-block{max-width:1440px;padding-left:var(--rand);padding-right:var(--rand)}
+@media (max-height:500px) and (orientation:landscape){.min .u-hero .txt.to{bottom:84px}.min .u-hero .txt h1{font-size:clamp(32px,6vw,48px)}}
+@media (max-height:500px) and (orientation:landscape){.m-hero,.min .u-hero{min-height:0}.m-sturm{min-height:100svh}}
